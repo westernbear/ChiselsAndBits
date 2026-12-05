@@ -1,0 +1,42 @@
+name: Bug report
+description: Report an installation, gameplay, or compatibility problem
+body:
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      placeholder: '26.2'
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Chisels and Bits version
+      placeholder: '1.3.17'
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Loader and version
+      placeholder: NeoForge 26.2.0.93
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependency versions and other installed mods
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: List the steps, what you expected, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Attach the relevant part of logs/latest.log, a crash report, or screenshots. Remove credentials and personal information first.

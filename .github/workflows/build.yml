@@ -102,6 +102,8 @@ jobs:
       contents: write
     runs-on: ubuntu-22.04
     steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
       - name: download fabric artifact
         uses: actions/download-artifact@v4
         with:
@@ -131,8 +133,22 @@ jobs:
           echo "Publishing:"
           echo "  fabric:   ${fabric_jars[0]}"
           echo "  neoforge: ${neoforge_jars[0]}"
+          minecraft_version="$(sed -n 's/^minecraft_version=//p' gradle.properties)"
+          if [[ -z "$minecraft_version" ]]; then
+            echo "Missing minecraft_version in gradle.properties" >&2
+            exit 1
+          fi
+          cat > release-notes.md <<EOF
+          ## Compatibility and installation
+
+          Minecraft Java Edition ${minecraft_version} with Fabric or NeoForge. Download the jar for your loader from Assets and follow the [README install guide](https://github.com/${GH_REPO}#install) or the [getting started guide](https://github.com/${GH_REPO}/blob/master/docs/GETTING_STARTED.md#install) for tested dependencies.
+
+          This port preserves the controls, UI, and stability of AlgorithmX2's Chisels & Bits from Minecraft 1.12.2 while fixing bugs and usability issues in newer versions. [Original 1.12.2 release](https://www.curseforge.com/minecraft/mc-mods/chisels-bits/files/2720655) · [Original 1.12 source branch](https://github.com/ChiselsAndBits/Chisels-and-Bits/tree/1.12)
+          EOF
           gh release create "$GITHUB_REF_NAME" \
             "${fabric_jars[0]}" \
             "${neoforge_jars[0]}" \
             --verify-tag \
+            --title "${GITHUB_REF_NAME} for Minecraft ${minecraft_version} (Fabric and NeoForge)" \
+            --notes "$(cat release-notes.md)" \
             --generate-notes
