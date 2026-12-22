@@ -305,7 +305,7 @@ public final class ChiseledEmitter {
                     }
                 };
                 final BakedQuad.MaterialInfo materialInfo = BakedQuad.MaterialInfo.of(
-                        new Material.Baked(texture, false), texture.transparency(), 0, true, 0);
+                        new Material.Baked(texture, false), texture.transparency(), 0, null, 0);
                 final BakedQuad q = FaceBakery.bakeQuad(
                         interner,
                         to,

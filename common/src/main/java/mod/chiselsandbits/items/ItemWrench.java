@@ -77,7 +77,7 @@ public class ItemWrench extends Item {
                 world.setBlockAndUpdate(pos, nb);
                 stack.hurtAndBreak(1, player, hand);
                 world.updateNeighborsAt(pos, b.getBlock());
-                player.swing(hand);
+                player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                 return InteractionResult.SUCCESS;
             }
         }

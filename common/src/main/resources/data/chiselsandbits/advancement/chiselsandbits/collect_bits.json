@@ -13,8 +13,7 @@
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": true,
-    "background": "minecraft:gui/advancements/backgrounds/stone"
+    "hidden": true
   },
   "criteria": {
     "bit_bag": {

@@ -1,8 +1,8 @@
 package mod.chiselsandbits.render.helpers;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 
 public class ModelLightMapReader extends BaseModelReader {
     final float maxLightmap = 32.0f / 0xffff;

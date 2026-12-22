@@ -30,6 +30,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.SectionPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -287,8 +288,8 @@ public class BlockChiseled extends Block implements EntityBlock, IMultiStateBloc
 
     @Override
     public void playerDestroy(
-            final Level worldIn,
-            final Player player,
+            final ServerLevel worldIn,
+            final ServerPlayer player,
             final BlockPos pos,
             final BlockState state,
             final BlockEntity te,
@@ -593,10 +594,10 @@ public class BlockChiseled extends Block implements EntityBlock, IMultiStateBloc
     }
 
     @Override
-    protected void spawnDestroyParticles(Level level, Player player, BlockPos blockPos, BlockState blockState) {
+    public void spawnDestroyParticles(Level level, BlockPos blockPos, BlockState blockState) {
         if (Platform.getEnvironment() == Env.CLIENT) {
             if (!blockState.isAir()) {
-                SoundType soundType = BlockPropertyResolver.resolveSoundType(blockState, level, blockPos, player);
+                SoundType soundType = BlockPropertyResolver.resolveSoundType(blockState, level, blockPos, null);
                 level.playLocalSound(
                         blockPos,
                         soundType.getBreakSound(),

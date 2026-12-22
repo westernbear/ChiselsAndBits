@@ -288,8 +288,8 @@ public class TapeMeasures {
             final LabelRenderState label) {
         matrixStack.pushPose();
         matrixStack.translate(label.x(), label.y(), label.z());
-        matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F - camera.yRot));
-        matrixStack.mulPose(Axis.XP.rotationDegrees(-camera.xRot));
+        matrixStack.rotateDegrees(Axis.YP, 180.0F - camera.yRot);
+        matrixStack.rotateDegrees(Axis.XP, -camera.xRot);
         matrixStack.scale(label.scale(), -label.scale(), LABEL_Z_SCALE);
         matrixStack.translate(label.centeredX(), 0.0F, 0.0F);
 

@@ -48,10 +48,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.DirtPathBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.PathBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -480,7 +480,7 @@ public class ModUtil {
             return Items.WHEAT_SEEDS;
         }
         // oh no...
-        else if (block instanceof FarmlandBlock || block instanceof DirtPathBlock) {
+        else if (block instanceof FarmlandBlock || block instanceof PathBlock) {
             return getItemFromBlock(Blocks.DIRT);
         } else if (block instanceof FireBlock) {
             return Items.FLINT_AND_STEEL;

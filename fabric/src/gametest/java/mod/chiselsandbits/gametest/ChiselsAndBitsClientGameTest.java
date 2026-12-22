@@ -160,7 +160,7 @@ public class ChiselsAndBitsClientGameTest implements FabricClientGameTest {
         }
 
         try (TestSingleplayerContext singleplayer = worldSave.open()) {
-            singleplayer.getClientLevel().waitForChunksRender();
+            singleplayer.getConnection().waitForChunksRender();
             context.waitFor(client -> client.level.getBlockState(target).is(ModBlocks.CHISELED_BLOCK.get()));
             waitForSingleBitRemoved(context, singleplayer, target);
             assertRenderedFrame(context.takeScreenshot("chiselsandbits_reloaded"), "reloaded chiseled block", false);

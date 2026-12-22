@@ -1,7 +1,7 @@
 package mod.chiselsandbits.render.helpers;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 
 public class ModelVertexRange extends BaseModelReader {
     int vertCount = 0;

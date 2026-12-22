@@ -29,9 +29,16 @@ public class ModelQuadLayer {
         if (cached == null) {
             final int lightEmission = Math.max(0, Math.min(15, light));
             final BakedQuad.MaterialInfo derived = BakedQuad.MaterialInfo.of(
-                    new Material.Baked(sprite, false), sprite.transparency(), packedTint, true, lightEmission);
+                    new Material.Baked(sprite, false), sprite.transparency(), packedTint, null, lightEmission);
             cached = new BakedQuad.MaterialInfo(
-                    sprite, chunkLayer, derived.itemRenderType(), packedTint, true, lightEmission);
+                    sprite,
+                    chunkLayer,
+                    derived.itemRenderType(),
+                    derived.itemGlintRenderType(),
+                    derived.itemGlintSpecialRenderType(),
+                    packedTint,
+                    derived.shadeDirectionOverride(),
+                    lightEmission);
             material = cached;
         }
         return cached;

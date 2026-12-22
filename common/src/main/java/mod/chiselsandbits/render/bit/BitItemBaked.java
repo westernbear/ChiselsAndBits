@@ -97,7 +97,7 @@ public class BitItemBaked extends BaseBakedBlockModel {
                             new Material.Baked(clayer.sprite, false),
                             clayer.sprite.transparency(),
                             packedTint,
-                            true,
+                            null,
                             clayer.light);
                     generic.add(FaceBakery.bakeQuad(
                             INTERNER,

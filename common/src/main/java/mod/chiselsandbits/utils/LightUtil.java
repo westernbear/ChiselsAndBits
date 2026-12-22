@@ -1,8 +1,8 @@
 package mod.chiselsandbits.utils;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 import mod.chiselsandbits.utils.forge.IVertexConsumer;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -25,7 +25,7 @@ public final class LightUtil {
         if (material.isTinted()) {
             consumer.setQuadTint(material.tintIndex());
         }
-        consumer.setApplyDiffuseLighting(material.shade());
+        consumer.setApplyDiffuseLighting(true);
 
         final VertexFormat format = consumer.getVertexFormat();
         final int elementCount = format.getElements().size();

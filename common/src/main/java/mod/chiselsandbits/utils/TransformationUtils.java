@@ -19,12 +19,12 @@ public final class TransformationUtils {
         var trans = transformation.translation();
         stack.translate(trans.x(), trans.y(), trans.z());
 
-        stack.mulPose(transformation.leftRotation());
+        stack.rotate(transformation.leftRotation());
 
         var scale = transformation.scale();
         stack.scale(scale.x(), scale.y(), scale.z());
 
-        stack.mulPose(transformation.rightRotation());
+        stack.rotate(transformation.rightRotation());
     }
 
     public static Quaternionf quatFromXYZ(Vector3f xyz, boolean degrees) {

@@ -3,15 +3,18 @@ package mod.chiselsandbits.bitstorage;
 import mod.chiselsandbits.api.IBitBag;
 import mod.chiselsandbits.api.ItemType;
 import mod.chiselsandbits.chiseledblock.BlockBitInfo;
+import mod.chiselsandbits.components.FluidStorageData;
 import mod.chiselsandbits.core.ChiselsAndBits;
 import mod.chiselsandbits.helpers.DeprecationHelper;
 import mod.chiselsandbits.helpers.ModUtil;
 import mod.chiselsandbits.items.ItemChiseledBit;
+import mod.chiselsandbits.registry.ModDataComponents;
 import mod.chiselsandbits.registry.ModItems;
 import mod.chiselsandbits.registry.ModTileEntityTypes;
 import mod.chiselsandbits.utils.FluidUnits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -74,6 +77,23 @@ public class TileEntityBitStorage extends BlockEntity {
         }
 
         contents = loaded;
+    }
+
+    @Override
+    protected void applyImplicitComponents(final DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        final FluidStorageData data = components.get(ModDataComponents.FLUID_STORAGE.get());
+        if (data == null || data.isEmpty()) {
+            return;
+        }
+
+        final Fluid fluid = data.fluid();
+        if (fluid == null || fluid == Fluids.EMPTY || data.amount() <= 0) {
+            return;
+        }
+
+        final long droplets = Math.min(FluidUnits.BUCKET, data.amount());
+        contents = Contents.ofFluid(sourceFluid(fluid), dropletsToBits(droplets), droplets);
     }
 
     @Override

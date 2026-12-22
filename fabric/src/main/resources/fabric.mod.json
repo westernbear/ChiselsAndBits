@@ -3,7 +3,7 @@
   "id": "chiselsandbits",
   "version": "${version}",
   "name": "chiselsandbits",
-  "description": "A mod about sculpting, decorating and aesthetics. Ported to Fabric 26.2.",
+  "description": "A mod about sculpting, decorating and aesthetics. Ported to Fabric 26.3.",
   "authors": [
     "OrionOnline, LDTTeam, AlgorithmX2, singlerr"
   ],
@@ -14,6 +14,7 @@
   "license": "LGPLv3",
   "icon": "assets/chiselsandbits/icon.png",
   "environment": "*",
+  "accessWidener": "chiselsandbits.accesswidener",
   "entrypoints": {
     "main": [
       "mod.chiselsandbits.ChiselsAndBitsMod"
@@ -27,11 +28,11 @@
     "chiselsandbits.client.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.3",
-    "minecraft": "~26.2",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
     "java": ">=25",
-    "fabric-api": ">=0.155.2+26.2",
-    "architectury": ">=21.0.7",
-    "fzzy_config": ">=0.7.6"
+    "fabric-api": ">=0.170.0+26.3",
+    "architectury": ">=22.1.8",
+    "fzzy_config": ">=0.7.7"
   }
 }

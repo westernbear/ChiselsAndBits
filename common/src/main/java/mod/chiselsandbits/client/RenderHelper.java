@@ -201,15 +201,9 @@ public final class RenderHelper {
             final int outlineColor) {
         final TextFeatureRenderer.Submit submit = new TextFeatureRenderer.Submit(
                 new Matrix4f(matrixStack.last().pose()),
-                x,
-                y,
-                text,
-                dropShadow,
                 displayMode,
                 lightCoords,
-                color,
-                backgroundColor,
-                outlineColor);
+                new TextFeatureRenderer.Content.Text(x, y, text, dropShadow, color, backgroundColor, outlineColor));
         submitToPhase(collector, RenderPhase.ALWAYS_ON_TOP, submit);
     }
 
