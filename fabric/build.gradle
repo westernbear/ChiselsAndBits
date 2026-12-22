@@ -49,6 +49,8 @@ configurations {
 }
 
 loom {
+	accessWidenerPath = file("src/main/resources/chiselsandbits.accesswidener")
+
 	mods {
 		chiselsandbits {
 			sourceSet sourceSets.main

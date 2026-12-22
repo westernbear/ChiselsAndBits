@@ -257,13 +257,13 @@ public class ClientSideImpl implements mod.chiselsandbits.client.IClientSide {
             return false;
         }
 
-        final Minecraft minecraft = Minecraft.getInstance();
         if (key.getType() == InputConstants.Type.MOUSE) {
-            return org.lwjgl.glfw.GLFW.glfwGetMouseButton(minecraft.getWindow().handle(), key.getValue())
-                    == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+            return (org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null)
+                            & (1 << (key.getValue() - 1)))
+                    != 0;
         }
 
-        return InputConstants.isKeyDown(minecraft.getWindow(), key.getValue());
+        return InputConstants.isKeyDown(key.getValue());
     }
 
     public void postInit() {

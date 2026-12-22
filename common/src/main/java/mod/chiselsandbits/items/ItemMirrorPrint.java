@@ -96,7 +96,8 @@ public class ItemMirrorPrint extends Item implements IPatternItem {
                 newStack.set(ModDataComponents.CHISELED_DATA.get(), data);
                 ModUtil.setSide(newStack, ModUtil.getPlaceFace(context.getPlayer()));
 
-                final ItemEntity entity = context.getPlayer().drop(newStack, true);
+                final ItemEntity entity =
+                        context.getPlayer().drop(newStack, true, net.minecraft.util.Prediction.SERVER_ONLY);
                 configureDroppedItem(entity, context.getPlayer());
 
                 return InteractionResult.SUCCESS;

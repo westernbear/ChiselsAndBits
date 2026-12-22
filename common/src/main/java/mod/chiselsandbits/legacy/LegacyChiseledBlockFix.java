@@ -357,7 +357,8 @@ public final class LegacyChiseledBlockFix {
                     .convert(NbtOps.INSTANCE)
                     .getValue();
             return stateTag instanceof CompoundTag compound
-                    ? ModUtil.getStateId(NbtUtils.readBlockState(BuiltInRegistries.BLOCK, compound))
+                    ? ModUtil.getStateId(
+                            NbtUtils.readBlockState(BuiltInRegistries.BLOCK, upgradeLegacyStateTag(compound)))
                     : 0;
         }
 
@@ -381,6 +382,16 @@ public final class LegacyChiseledBlockFix {
             LOGGER.warn("Legacy block {} is not installed; affected bits will become air", oldName);
         }
         return 0;
+    }
+
+    private static CompoundTag upgradeLegacyStateTag(final CompoundTag legacy) {
+        final CompoundTag upgraded = new CompoundTag();
+        final String name = legacy.getStringOr("Name", "");
+        if (!name.isEmpty()) {
+            upgraded.putString("id", name);
+        }
+        legacy.getCompound("Properties").ifPresent(properties -> upgraded.put("properties", properties.copy()));
+        return upgraded;
     }
 
     private static int sanitizeEntities(final ListTag entities) {

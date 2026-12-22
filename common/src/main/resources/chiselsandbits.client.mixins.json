@@ -3,6 +3,7 @@
   "package": "mod.chiselsandbits.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "compat.client.ClientLevelMixin",
     "compat.client.GuiMixin",
     "compat.client.MouseHandlerMixin",
     "compat.client.MultiPlayerGameModeMixin",

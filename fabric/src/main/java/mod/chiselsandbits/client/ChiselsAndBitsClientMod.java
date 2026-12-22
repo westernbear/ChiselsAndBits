@@ -14,12 +14,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 
 public class ChiselsAndBitsClientMod implements ClientModInitializer {
 
@@ -47,7 +47,8 @@ public class ChiselsAndBitsClientMod implements ClientModInitializer {
         LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(
                 (context, outline) -> !DrawSelectionEvents.fireBlock(context.levelState(), outline));
 
-        BlockEntityRenderers.register(ModTileEntityTypes.BIT_STORAGE.get(), TileEntitySpecialRenderBitStorage::new);
+        BlockEntityRendererRegistry.register(
+                ModTileEntityTypes.BIT_STORAGE.get(), TileEntitySpecialRenderBitStorage::new);
 
         final ClientSideImpl clientSide = new ClientSideImpl();
         clientSide.preInit();

@@ -29,7 +29,7 @@ public final class ModBlocks {
                     .isValidSpawn((p_test_1_, p_test_2_, p_test_3_, p_test_4_) -> false)
                     .isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
                     .isSuffocating((p_test_1_, p_test_2_, p_test_3_) -> false)
-                    .isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false)));
+                    .isViewBlocking((state, level, pos, nearPlane) -> false)));
 
     public static final Supplier<ItemBlockBitStorage> BIT_STORAGE_BLOCK_ITEM =
             Suppliers.memoize(() -> new ItemBlockBitStorage(BIT_STORAGE_BLOCK.get(), itemProperties("bit_storage")));
@@ -38,17 +38,17 @@ public final class ModBlocks {
                     .strength(1.5f, 6f)
                     .noOcclusion()
                     .isRedstoneConductor((p_test_1_, p_test_2_, p_test_3_) -> false)
-                    .isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false)));
+                    .isViewBlocking((state, level, pos, nearPlane) -> false)));
 
     public static final Supplier<BlockChiseled> CHISELED_BLOCK = Suppliers.memoize(() -> new BlockChiseled(
             "chiseled_block",
             blockProperties("chiseled_block")
-                    .pushReaction(PushReaction.BLOCK)
+                    .pushReaction(PushReaction.IMMOVEABLE)
                     .strength(4.5F, 3.0F)
                     .requiresCorrectToolForDrops()
                     .forceSolidOn()
                     .lightLevel(state -> state.getValue(BlockChiseled.LIGHT_LEVEL))
-                    .isViewBlocking((p_test_1_, p_test_2_, p_test_3_) -> false)
+                    .isViewBlocking((state, level, pos, nearPlane) -> false)
                     .isRedstoneConductor((state, level, pos) -> BlockChiseled.isFullCube(state))
                     .noOcclusion()));
     public static final Supplier<BlockItem> CHISEL_PRINTER_ITEM = Suppliers.memoize(

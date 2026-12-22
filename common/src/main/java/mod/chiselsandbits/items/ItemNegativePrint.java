@@ -160,7 +160,7 @@ public class ItemNegativePrint extends Item implements IVoxelBlobItem, IItemScro
                 newStack.set(ModDataComponents.CHISELED_DATA.get(), data);
                 ModUtil.setSide(newStack, ModUtil.getPlaceFace(player));
 
-                ItemEntity itementity = player.drop(newStack, false);
+                ItemEntity itementity = player.drop(newStack, false, net.minecraft.util.Prediction.SERVER_ONLY);
                 if (itementity != null) {
                     itementity.setNoPickUpDelay();
                     itementity.setThrower(player);

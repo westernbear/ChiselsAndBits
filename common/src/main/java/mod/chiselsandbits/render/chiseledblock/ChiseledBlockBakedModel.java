@@ -1,6 +1,6 @@
 package mod.chiselsandbits.render.chiseledblock;
 
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;

@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -61,7 +62,8 @@ public final class LegacyItemModelDelegate implements ItemModel {
 
         final ItemStackRenderState.LayerRenderState layer = renderState.newLayer();
         final List<BakedQuad> quads = collectQuads(resolved, seed);
-        remapTints(quads, layer, stack, level, livingEntity);
+        final List<BakedQuad> remappedQuads = remapTints(quads, layer, stack, level, livingEntity);
+        layer.setQuads(ItemQuads.split(remappedQuads));
 
         layer.setUsesBlockLight(resolved.usesBlockLight());
         final TextureAtlasSprite particle = resolved.getParticleIcon();
@@ -78,7 +80,7 @@ public final class LegacyItemModelDelegate implements ItemModel {
             layer.setLocalTransform(new Matrix4f(bakeTransformation));
         }
 
-        final Vector3fc[] extents = CuboidItemModelWrapper.computeExtents(quads);
+        final Vector3fc[] extents = CuboidItemModelWrapper.computeExtents(remappedQuads);
         layer.setExtents(() -> extents);
 
         if (stack.hasFoil()) {
@@ -99,14 +101,14 @@ public final class LegacyItemModelDelegate implements ItemModel {
         return quads;
     }
 
-    private void remapTints(
+    private List<BakedQuad> remapTints(
             final List<BakedQuad> quads,
             final ItemStackRenderState.LayerRenderState layer,
             final ItemStack stack,
             final ClientLevel level,
             final LivingEntity livingEntity) {
         final Map<Integer, Integer> remappedIndices = new HashMap<>();
-        final List<BakedQuad> output = layer.prepareQuadList();
+        final List<BakedQuad> output = new ArrayList<>(quads.size());
 
         for (final BakedQuad quad : quads) {
             final int packedTint = quad.materialInfo().tintIndex();
@@ -122,6 +124,8 @@ public final class LegacyItemModelDelegate implements ItemModel {
             });
             output.add(withTintIndex(quad, tintIndex));
         }
+
+        return output;
     }
 
     private static BakedQuad withTintIndex(final BakedQuad quad, final int tintIndex) {
@@ -130,8 +134,10 @@ public final class LegacyItemModelDelegate implements ItemModel {
                 material.sprite(),
                 material.layer(),
                 material.itemRenderType(),
+                material.itemGlintRenderType(),
+                material.itemGlintSpecialRenderType(),
                 tintIndex,
-                material.shade(),
+                material.shadeDirectionOverride(),
                 material.lightEmission());
 
         return new BakedQuad(

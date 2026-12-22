@@ -13,20 +13,17 @@ import mod.chiselsandbits.registry.ModDataComponents;
 import mod.chiselsandbits.utils.FluidUnits;
 import mod.chiselsandbits.utils.FluidUtil;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.Nullable;
@@ -67,24 +64,10 @@ public class ItemBlockBitStorage extends BlockItem {
     }
 
     @Override
-    protected boolean updateCustomBlockEntityTag(
-            final BlockPos pos,
-            final Level worldIn,
-            @Nullable final Player player,
-            final ItemStack stack,
-            final BlockState state) {
-        super.updateCustomBlockEntityTag(pos, worldIn, player, stack, state);
-        if (worldIn.isClientSide()) {
-            return false;
-        }
-
-        final BlockEntity blockEntity = worldIn.getBlockEntity(pos);
-        if (!(blockEntity instanceof TileEntityBitStorage bitStorage)) {
-            return false;
-        }
-
-        bitStorage.setFluid(getStoredFluid(stack), getFluidAmount(stack));
-        return true;
+    public InteractionResult place(final BlockPlaceContext context) {
+        // Migrate legacy NBT before vanilla applies item components to the placed block entity.
+        getStoredFluid(context.getItemInHand());
+        return super.place(context);
     }
 
     @Nullable

@@ -55,7 +55,8 @@ public final class LegacyCompatibilityGameTestsBodies {
                 .flatMap(section -> section.getCompoundOrEmpty("block_states")
                         .getListOrEmpty("palette")
                         .compoundStream())
-                .filter(state -> state.getStringOr("Name", "").equals(LegacyChiseledBlockFix.CURRENT_BLOCK))
+                .filter(state -> state.getStringOr("id", state.getStringOr("Name", ""))
+                        .equals(LegacyChiseledBlockFix.CURRENT_BLOCK))
                 .count();
         helper.assertValueEqual(chiseledPaletteEntries, 1L, "legacy container palette entries");
 

@@ -15,27 +15,27 @@ config = "chiselsandbits.mixins.json"
 [[dependencies.chiselsandbits]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.chiselsandbits]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,26.3)"
+versionRange = "[26.3,26.4)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.chiselsandbits]]
 modId = "architectury"
 type = "required"
-versionRange = "[21.0.7,)"
+versionRange = "[22.1.8,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.chiselsandbits]]
 modId = "fzzy_config"
 type = "required"
-versionRange = "[0.7.6,)"
+versionRange = "[0.7.7,)"
 ordering = "AFTER"
 side = "BOTH"

@@ -1,6 +1,6 @@
 # Multiloader layout
 
-Chisels & Bits targets **Fabric** and **NeoForge** on Minecraft **26.2** using a shared `common` module and loader-specific platform projects.
+Chisels & Bits targets **Fabric** and **NeoForge** on Minecraft **26.3** using a shared `common` module and loader-specific platform projects.
 
 ## Modules
 
@@ -12,9 +12,9 @@ Chisels & Bits targets **Fabric** and **NeoForge** on Minecraft **26.2** using a
 
 ## Gradle toolchain
 
-- **Java 25**, **Gradle 9.5**
-- **Architectury Plugin 3.5** (pinned timestamped snapshot) + **Architectury Loom no-remap 1.17.487** for `common` and `fabric` (MC 26.2 is unobfuscated)
-- **ModDevGradle 2.0.148** for `neoforge` (Architectury Loom’s `neoForge()` dependency DSL is not available in no-remap mode yet)
+- **Java 25**, **Gradle 9.9.4**
+- **Architectury Plugin 3.5** (pinned timestamped snapshot) + **Architectury Loom no-remap 1.17.495** for `common` and `fabric` (MC 26.3 is unobfuscated)
+- **ModDevGradle 2.0.151** for `neoforge` (Architectury Loom’s `neoForge()` dependency DSL is not available in no-remap mode yet)
 - **Shadow** bundles `common` into the Fabric jar (`transformProductionFabric`). NeoForge extracts the transformed common output into its own module instead (see [Registration](#registration)). Architectury and Fzzy Config stay external and are declared as loader dependencies (`fzzy_config` uses the `+neoforge` artifact on NeoForge).
 
 ## Building
